@@ -2,8 +2,13 @@ import discord
 from detector import check_url
 import csv
 from datetime import datetime
+import json
 
-TOKEN = "MTQyMDQwMzkxNjM5NDMzNjI2OA.Ga3Rzb.ikUwulRkfkoBkDlpFRsfc7QsuMLT-bp73T5uzo"
+# Load Discord token from discord.json
+with open("discord.json", "r") as f:
+    config = json.load(f)
+
+TOKEN = config["TOKEN"]
 LOG_FILE = "url_log.csv"
 
 intents = discord.Intents.default()
@@ -20,7 +25,7 @@ except FileExistsError:
 
 @client.event
 async def on_ready():
-    print(f"🤖 PhishLens Bot is online as {client.user}")
+    print(f"PhishLens Bot is online as {client.user}")
 
 @client.event
 async def on_message(message):

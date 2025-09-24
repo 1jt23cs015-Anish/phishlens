@@ -1,0 +1,5 @@
+url,label
+http://paypal.verify-login.com,phishing
+https://google.com,legit
+http://secure-update.bankofamerica.com,phishing
+https://github.com,legit
